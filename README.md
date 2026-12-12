@@ -25,6 +25,18 @@ PYTHONPATH=src python3 -m tiletrace --db /tmp/hall.sqlite op status '{"run":"hal
 
 HTTP 服务提供 `GET /healthz`、`GET /routes` 和使用同一 JSON 契约的 `POST /v1/{action}`。详见 [接口](docs/SPEC.md) 和 [设计](docs/DESIGN.md)。
 
+## 录像修订采用
+
+标注进行中收到合法修订时，`adopt` 保留已确认前缀（质检仍可引用原收据），在当前证据上解码前缀条件下的最高分整条轨迹，并从前缀之后的第一页继续发页；未确认的旧租约立即作废。请求带 `adoption` 身份和标注台当前清单摘要 `base_manifest`：
+
+```sh
+PYTHONPATH=src python3 -m tiletrace --db /tmp/hall.sqlite op ingest @sample_data/hall-revision.json
+PYTHONPATH=src python3 -m tiletrace --db /tmp/hall.sqlite op adopt \
+  '{"run":"hall-west","adoption":"adopt-west","base_manifest":"<当前清单 digest>"}'
+```
+
+返回采用 `token`、证据摘要、轨迹分数与道号、保留的已确认帧范围与收据、`next_page` 或留置 `reason`。同一采用身份可安全重放，过时 `base_manifest` 返回冲突且不改变活动状态。HTTP 对应 `POST /v1/adopt`。
+
 ## 可选容器启动
 
 ```sh

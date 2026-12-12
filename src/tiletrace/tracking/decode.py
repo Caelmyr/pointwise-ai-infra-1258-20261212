@@ -76,6 +76,53 @@ def solve(matrix, max_step):
     return Track(score, tuple(reversed(lanes)))
 
 
+def solve_with_prefix(matrix, max_step, prefix):
+    """Highest-scoring full track whose first lanes equal a confirmed prefix.
+
+    The same layered ranking as :func:`solve` applies, so ties among suffixes
+    keep the whole-track lane-order rule once the confirmed prefix is fixed.
+    """
+    if not matrix:
+        raise ValueError("no frames to decode")
+    if not prefix:
+        return solve(matrix, max_step)
+    if len(prefix) > len(matrix):
+        raise ValueError("confirmed prefix is longer than the frame grid")
+    width = len(matrix[0])
+    total = 0
+    previous = None
+    for index, lane in enumerate(prefix):
+        if len(matrix[index]) != width:
+            raise ValueError("score matrix is not rectangular")
+        if type(lane) is not int or not 0 <= lane < width or matrix[index][lane] is None:
+            raise Unreachable(index)
+        if previous is not None and abs(lane - previous) > max_step:
+            raise Unreachable(index)
+        total += matrix[index][lane]
+        previous = lane
+    if len(prefix) == len(matrix):
+        return Track(total, tuple(prefix))
+    anchor = prefix[-1]
+    layer = Layer({anchor: total}, {anchor: 0}, {})
+    history = []
+    for index in range(len(prefix), len(matrix)):
+        row = matrix[index]
+        if len(row) != width:
+            raise ValueError("score matrix is not rectangular")
+        layer = advance(layer, row, max_step)
+        if not layer.totals:
+            raise Unreachable(index)
+        history.append(layer.parents)
+    target = min(layer.totals, key=lambda lane: (-layer.totals[lane], layer.ranks[lane]))
+    score = layer.totals[target]
+    suffix = [target]
+    for parents in reversed(history):
+        target = parents[target]
+        suffix.append(target)
+    suffix.reverse()
+    return Track(score, tuple(prefix[:-1]) + tuple(suffix))
+
+
 def reachable_widths(matrix, max_step):
     return [len(layer.totals) for layer in walk(matrix, max_step)]
 

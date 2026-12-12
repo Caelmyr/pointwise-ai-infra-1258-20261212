@@ -82,6 +82,21 @@ def console(recording, grid, desk, action, body):
             raise Absent("no manifest issued to the annotation console")
         manifest = recording.find_artifact("manifest", desk.active["manifest"])
         result = desk.take(body["request"], body["worker"], manifest)
+    elif action == "adopt":
+        fields(body, ("run", "adoption", "base_manifest"))
+        reference(body["base_manifest"], "base_manifest")
+        evidence = read_evidence(recording, grid)
+        decision, manifest = desk.adopt(
+            body["adoption"], body["base_manifest"], grid, evidence,
+            lambda key: recording.find_artifact("manifest", key))
+        if decision["status"] == "adopted" and manifest is not None:
+            recording.append_artifact("evidence", evidence.to_record())
+            recording.append_artifact("manifest", manifest)
+        result = decision
+        if before != canonical(desk.to_record()):
+            recording.save_desk(desk)
+            recording.log(action, decision)
+        return result
     else:
         fields(body, ("run", "request", "lease", "worker", "labels"))
         result = desk.confirm(body["request"], body["lease"], body["worker"], body["labels"])
@@ -92,7 +107,7 @@ def console(recording, grid, desk, action, body):
 
 
 class Workbench:
-    WRITES = {"configure", "ingest", "build", "issue", "take", "confirm"}
+    WRITES = {"configure", "ingest", "build", "issue", "take", "confirm", "adopt"}
     READS = {"status", "inspect", "evidence", "manifest", "comparison", "receipts", "history", "checks",
              "source-log", "coverage", "lane-evidence", "track-options", "export", "manifest-check"}
 
@@ -115,7 +130,7 @@ class Workbench:
             grid, desk = recording.load()
             if action == "ingest":
                 return upload(recording, grid, body)
-            if action in {"issue", "take", "confirm"}:
+            if action in {"issue", "take", "confirm", "adopt"}:
                 return console(recording, grid, desk, action, body)
             if action in {"evidence", "manifest"}:
                 fields(body, ("run", "digest"))
