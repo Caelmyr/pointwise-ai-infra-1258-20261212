@@ -1,0 +1,49 @@
+{
+  "run": "hall-west",
+  "chunks": [
+    [
+      {
+        "source": "front",
+        "frame": 0,
+        "revision": 2,
+        "scores": [
+          0,
+          1,
+          10
+        ]
+      },
+      {
+        "source": "front",
+        "frame": 1,
+        "revision": 2,
+        "scores": [
+          2,
+          4,
+          9
+        ]
+      },
+      {
+        "source": "front",
+        "frame": 2,
+        "revision": 2,
+        "scores": [
+          0,
+          5,
+          7
+        ]
+      }
+    ],
+    [
+      {
+        "source": "front",
+        "frame": 3,
+        "revision": 2,
+        "scores": [
+          1,
+          4,
+          8
+        ]
+      }
+    ]
+  ]
+}

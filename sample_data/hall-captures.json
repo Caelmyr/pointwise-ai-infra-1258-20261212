@@ -1,0 +1,91 @@
+{
+  "run": "hall-west",
+  "chunks": [
+    [
+      {
+        "source": "front",
+        "frame": 0,
+        "revision": 1,
+        "scores": [
+          8,
+          1,
+          0
+        ]
+      },
+      {
+        "source": "overhead",
+        "frame": 0,
+        "revision": 1,
+        "scores": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "front",
+        "frame": 1,
+        "revision": 1,
+        "scores": [
+          8,
+          2,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "source": "overhead",
+        "frame": 1,
+        "revision": 1,
+        "scores": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "source": "front",
+        "frame": 2,
+        "revision": 1,
+        "scores": [
+          8,
+          3,
+          2
+        ]
+      },
+      {
+        "source": "overhead",
+        "frame": 2,
+        "revision": 1,
+        "scores": [
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    [
+      {
+        "source": "front",
+        "frame": 3,
+        "revision": 1,
+        "scores": [
+          8,
+          1,
+          0
+        ]
+      },
+      {
+        "source": "overhead",
+        "frame": 3,
+        "revision": 1,
+        "scores": [
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  ]
+}

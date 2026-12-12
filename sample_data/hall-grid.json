@@ -1,0 +1,14 @@
+{
+  "run": "hall-west",
+  "grid": {
+    "run": "hall-west",
+    "frames": 4,
+    "lanes": 3,
+    "max_step": 1,
+    "page_size": 2,
+    "sources": {
+      "front": 1,
+      "overhead": 1
+    }
+  }
+}
